@@ -1,84 +1,876 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaEdge Solutions</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NexaCloud | DevOps & Cloud Solutions</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#07111f;
+  --bg2:#0d1b2a;
+  --card:rgba(255,255,255,0.08);
+  --text:#ffffff;
+  --sub:#cbd5e1;
+  --primary:#00d9ff;
+  --secondary:#7c3aed;
+  --accent:#00ffb3;
+  --border:rgba(255,255,255,0.12);
+}
+
+.light{
+  --bg:#f4f7fb;
+  --bg2:#ffffff;
+  --card:rgba(255,255,255,0.75);
+  --text:#07111f;
+  --sub:#334155;
+  --border:rgba(0,0,0,0.08);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:.4s;
+}
+
+/* PARTICLES */
+
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+}
+
+.particle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:var(--primary);
+  border-radius:50%;
+  opacity:.6;
+  animation:float 12s linear infinite;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(100vh) scale(0);
+  }
+  to{
+    transform:translateY(-100vh) scale(1.5);
+  }
+}
+
+/* VIDEO BG */
+
+.video-bg{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-3;
+  opacity:.12;
+}
+
+/* NAVBAR */
+
+header{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  z-index:999;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 35px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+}
+
+.logo{
+  font-size:30px;
+  font-weight:700;
+  background:linear-gradient(to right,var(--primary),var(--secondary));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  margin-left:25px;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:var(--primary);
+}
+
+.toggle{
+  cursor:pointer;
+  background:linear-gradient(to right,var(--primary),var(--secondary));
+  border:none;
+  padding:10px 16px;
+  border-radius:50px;
+  color:white;
+  font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:120px 8%;
+}
+
+.hero-content{
+  max-width:950px;
+}
+
+.hero h1{
+  font-size:80px;
+  line-height:1.1;
+  margin-bottom:25px;
+}
+
+.hero h1 span{
+  background:linear-gradient(to right,var(--primary),var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.typing{
+  color:var(--primary);
+}
+
+.hero p{
+  font-size:20px;
+  color:var(--sub);
+  line-height:1.8;
+  margin-bottom:40px;
+}
+
+.btn{
+  display:inline-block;
+  padding:16px 38px;
+  border-radius:60px;
+  background:linear-gradient(to right,var(--primary),var(--secondary));
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  transition:.4s;
+  box-shadow:0 10px 30px rgba(0,217,255,.3);
+}
+
+.btn:hover{
+  transform:translateY(-8px) scale(1.03);
+}
+
+/* SECTION */
+
+section{
+  padding:110px 8%;
+}
+
+.section-title{
+  text-align:center;
+  font-size:50px;
+  margin-bottom:60px;
+}
+
+/* CARDS */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  padding:35px;
+  border-radius:25px;
+  transition:.5s;
+  transform-style:preserve-3d;
+}
+
+.card:hover{
+  transform:rotateY(8deg) rotateX(8deg) translateY(-12px);
+  box-shadow:0 20px 40px rgba(0,217,255,.18);
+}
+
+.card h3{
+  font-size:28px;
+  margin-bottom:15px;
+  color:var(--primary);
+}
+
+.card p{
+  color:var(--sub);
+  line-height:1.7;
+}
+
+/* COUNTERS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  text-align:center;
+}
+
+.counter-box{
+  background:var(--card);
+  border-radius:25px;
+  padding:45px;
+  border:1px solid var(--border);
+}
+
+.counter{
+  font-size:55px;
+  font-weight:700;
+  color:var(--primary);
+}
+
+.counter-box p{
+  margin-top:10px;
+  color:var(--sub);
+}
+
+/* TECH STACK */
+
+.techs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+
+.tech{
+  padding:16px 28px;
+  border-radius:50px;
+  background:var(--card);
+  border:1px solid var(--border);
+  transition:.3s;
+}
+
+.tech:hover{
+  transform:scale(1.1);
+  background:linear-gradient(to right,var(--primary),var(--secondary));
+}
+
+/* ARCHITECTURE */
+
+.architecture{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  margin-top:50px;
+}
+
+.arch-box{
+  padding:35px;
+  border-radius:20px;
+  text-align:center;
+  background:var(--card);
+  border:1px solid var(--border);
+}
+
+.arch-box h4{
+  margin-bottom:15px;
+  color:var(--accent);
+}
+
+/* PRICING */
+
+.pricing{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.price-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:40px;
+  text-align:center;
+  transition:.4s;
+}
+
+.price-card:hover{
+  transform:translateY(-10px);
+}
+
+.price{
+  font-size:60px;
+  color:var(--primary);
+  margin:20px 0;
+}
+
+/* CALCULATOR */
+
+.calculator{
+  margin-top:50px;
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:40px;
+  border-radius:25px;
+}
+
+.calculator input{
+  width:100%;
+  padding:15px;
+  margin:15px 0;
+  border:none;
+  border-radius:12px;
+  background:#ffffff10;
+  color:var(--text);
+}
+
+.result{
+  margin-top:20px;
+  font-size:28px;
+  color:var(--accent);
+}
+
+/* CHATBOT */
+
+.chatbot{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  width:320px;
+  background:rgba(8,15,30,.92);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  overflow:hidden;
+  z-index:999;
+}
+
+.chat-header{
+  background:linear-gradient(to right,var(--primary),var(--secondary));
+  padding:15px;
+  font-weight:600;
+}
+
+.chat-body{
+  padding:20px;
+  height:220px;
+  overflow:auto;
+}
+
+.message{
+  background:#ffffff12;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+
+.chat-input{
+  display:flex;
+}
+
+.chat-input input{
+  flex:1;
+  border:none;
+  padding:15px;
+  background:#ffffff10;
+  color:white;
+}
+
+.chat-input button{
+  border:none;
+  padding:15px 20px;
+  background:var(--primary);
+  color:black;
+  font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+  padding:40px;
+  text-align:center;
+  color:var(--sub);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+  nav{
+    display:none;
+  }
+
+  .hero h1{
+    font-size:48px;
+  }
+
+  .section-title{
+    font-size:38px;
+  }
+
+  .chatbot{
+    width:90%;
+    right:5%;
+  }
+}
+
+</style>
 </head>
 <body>
+
+<!-- VIDEO BACKGROUND -->
+<video autoplay muted loop class="video-bg">
+  <source src="https://cdn.coverr.co/videos/coverr-working-on-code-1561957841087?download=1080p" type="video/mp4">
+</video>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- NAVBAR -->
 <header>
-<nav>
-<div class='logo'>Nova<span>Edge</span></div>
-<ul>
-<li><a href='#home'>Home</a></li>
-<li><a href='#about'>About</a></li>
-<li><a href='#services'>Services</a></li>
-<li><a href='#contact'>Contact</a></li>
-</ul>
-</nav>
+  <div class="navbar">
+    <div class="logo">NexaCloud</div>
+
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#stats">Stats</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="toggle" onclick="toggleTheme()">☀ / 🌙</button>
+  </div>
 </header>
-<section class='hero' id='home'>
-<div>
-<h1>Build Your Digital Future</h1>
-<p>Professional web solutions, branding, design, and growth strategies for modern businesses that want to stand out.</p>
-<a href='#contact' class='btn'>Start Project</a>
-</div>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-content">
+
+    <h1>
+      Modern <span>DevOps & Cloud</span><br>
+      <span class="typing"></span>
+    </h1>
+
+    <p>
+      NexaCloud helps businesses scale using modern cloud infrastructure,
+      Kubernetes automation, CI/CD pipelines, observability,
+      and enterprise-grade DevOps engineering.
+    </p>
+
+    <a href="#services" class="btn">Explore Services</a>
+
+  </div>
+
 </section>
-<section class='section about' id='about'>
-<div class='container'>
-<h2 class='title'>About Us</h2>
-<div class='grid'>
-<div class='card'><h3>Who We Are</h3><p class='small'>We create high-performing websites and digital experiences with modern design and strong business strategy.</p></div>
-<div class='card'><h3>Our Mission</h3><p class='small'>To help brands grow online through creativity, speed, trust, and premium quality execution.</p></div>
-<div class='card'><h3>Why Choose Us</h3><p class='small'>Fast delivery, responsive support, elegant design, and results-driven solutions.</p></div>
-</div>
-</div>
+
+<!-- SERVICES -->
+<section id="services">
+
+  <h2 class="section-title">Our Services</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Cloud Engineering</h3>
+      <p>AWS, Azure & GCP infrastructure architecture for modern businesses.</p>
+    </div>
+
+    <div class="card">
+      <h3>Kubernetes</h3>
+      <p>Production-grade Kubernetes deployments with high availability.</p>
+    </div>
+
+    <div class="card">
+      <h3>CI/CD Pipelines</h3>
+      <p>Fully automated deployment pipelines with Jenkins & GitHub Actions.</p>
+    </div>
+
+    <div class="card">
+      <h3>Infrastructure as Code</h3>
+      <p>Terraform & Ansible powered reproducible infrastructure.</p>
+    </div>
+
+    <div class="card">
+      <h3>Monitoring</h3>
+      <p>Prometheus, Grafana, ELK stack & real-time observability solutions.</p>
+    </div>
+
+    <div class="card">
+      <h3>Cloud Security</h3>
+      <p>Secure DevOps pipelines with compliance and vulnerability scanning.</p>
+    </div>
+
+  </div>
+
 </section>
-<section class='section services' id='services'>
-<div class='container'>
-<h2 class='title'>Our Services</h2>
-<div class='grid'>
-<div class='card'><h3>Website Design</h3><p>Modern responsive websites for every device.</p></div>
-<div class='card'><h3>Brand Identity</h3><p>Logos, social media kits, and visual branding.</p></div>
-<div class='card'><h3>E-Commerce</h3><p>Online stores built to convert visitors into customers.</p></div>
-<div class='card'><h3>SEO & Growth</h3><p>Strategies to increase traffic and leads.</p></div>
-</div>
-</div>
+
+<!-- STATS -->
+<section id="stats">
+
+  <h2 class="section-title">Company Metrics</h2>
+
+  <div class="stats">
+
+    <div class="counter-box">
+      <div class="counter" data-target="250">0</div>
+      <p>Projects Delivered</p>
+    </div>
+
+    <div class="counter-box">
+      <div class="counter" data-target="120">0</div>
+      <p>Enterprise Clients</p>
+    </div>
+
+    <div class="counter-box">
+      <div class="counter" data-target="99">0</div>
+      <p>Cloud Uptime %</p>
+    </div>
+
+    <div class="counter-box">
+      <div class="counter" data-target="24">0</div>
+      <p>24/7 Support</p>
+    </div>
+
+  </div>
+
 </section>
-<section class='section stats'>
-<div class='container'>
-<div class='grid'>
-<div class='card'><h2>150+</h2><p>Projects Completed</p></div>
-<div class='card'><h2>98%</h2><p>Client Satisfaction</p></div>
-<div class='card'><h2>24/7</h2><p>Support</p></div>
-<div class='card'><h2>5★</h2><p>Average Rating</p></div>
-</div>
-</div>
+
+<!-- TECH STACK -->
+<section>
+
+  <h2 class="section-title">Technology Stack</h2>
+
+  <div class="techs">
+
+    <div class="tech">AWS</div>
+    <div class="tech">Azure</div>
+    <div class="tech">GCP</div>
+    <div class="tech">Docker</div>
+    <div class="tech">Kubernetes</div>
+    <div class="tech">Terraform</div>
+    <div class="tech">Jenkins</div>
+    <div class="tech">Linux</div>
+    <div class="tech">Ansible</div>
+    <div class="tech">GitHub Actions</div>
+
+  </div>
+
 </section>
-<section class='section' id='testimonials'>
-<div class='container'>
-<h2 class='title'>Testimonials</h2>
-<div class='grid'>
-<div class='card testimonial'>“Outstanding quality and professional service.”</div>
-<div class='card testimonial'>“Our sales increased after the new website launch.”</div>
-<div class='card testimonial'>“Highly recommended for modern business websites.”</div>
-</div>
-</div>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+
+  <h2 class="section-title">DevOps Architecture</h2>
+
+  <div class="architecture">
+
+    <div class="arch-box">
+      <h4>Code Repository</h4>
+      <p>GitHub / GitLab source management.</p>
+    </div>
+
+    <div class="arch-box">
+      <h4>CI Pipeline</h4>
+      <p>Automated build and testing pipelines.</p>
+    </div>
+
+    <div class="arch-box">
+      <h4>Docker Registry</h4>
+      <p>Container image storage & management.</p>
+    </div>
+
+    <div class="arch-box">
+      <h4>Kubernetes Cluster</h4>
+      <p>Scalable orchestration infrastructure.</p>
+    </div>
+
+    <div class="arch-box">
+      <h4>Monitoring</h4>
+      <p>Real-time metrics and alerting systems.</p>
+    </div>
+
+  </div>
+
 </section>
-<section class='section contact' id='contact'>
-<div class='container'>
-<h2 class='title'>Contact Us</h2>
-<form>
-<input type='text' placeholder='Your Name'>
-<input type='email' placeholder='Your Email'>
-<textarea rows='5' placeholder='Your Message'></textarea>
-<button type='submit'>Send Message</button>
-</form>
-</div>
+
+<!-- PRICING -->
+<section id="pricing">
+
+  <h2 class="section-title">Pricing Plans</h2>
+
+  <div class="pricing">
+
+    <div class="price-card">
+      <h3>Starter</h3>
+      <div class="price">$499</div>
+      <p>Basic DevOps setup</p>
+    </div>
+
+    <div class="price-card">
+      <h3>Business</h3>
+      <div class="price">$1499</div>
+      <p>CI/CD + Cloud Automation</p>
+    </div>
+
+    <div class="price-card">
+      <h3>Enterprise</h3>
+      <div class="price">$4999</div>
+      <p>Full Cloud Infrastructure</p>
+    </div>
+
+  </div>
+
+  <!-- CALCULATOR -->
+
+  <div class="calculator">
+
+    <h3>Pricing Calculator</h3>
+
+    <input type="number" id="servers" placeholder="Number of Servers">
+    <input type="number" id="apps" placeholder="Number of Applications">
+
+    <button class="btn" onclick="calculate()">Calculate Cost</button>
+
+    <div class="result" id="result">Estimated Cost: $0</div>
+
+  </div>
+
 </section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+  <h2 class="section-title">Contact NexaCloud</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Email</h3>
+      <p>hello@nexacloud.io</p>
+    </div>
+
+    <div class="card">
+      <h3>Phone</h3>
+      <p>+92 300 1234567</p>
+    </div>
+
+    <div class="card">
+      <h3>Location</h3>
+      <p>Pakistan • UAE • Remote Worldwide</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CHATBOT -->
+
+<div class="chatbot">
+
+  <div class="chat-header">
+    NexaCloud AI Assistant
+  </div>
+
+  <div class="chat-body" id="chatBody">
+
+    <div class="message">
+      👋 Hello! Ask about our cloud & DevOps services.
+    </div>
+
+  </div>
+
+  <div class="chat-input">
+
+    <input type="text" id="userInput" placeholder="Type message...">
+
+    <button onclick="sendMessage()">Send</button>
+
+  </div>
+
+</div>
+
 <footer>
-<p>© 2026 NovaEdge Solutions. All Rights Reserved.</p>
+  © 2026 NexaCloud — DevOps & Cloud Engineering Company
 </footer>
+
+<script>
+
+/* PARTICLES */
+
+for(let i=0;i<70;i++){
+
+  let p=document.createElement("div");
+  p.classList.add("particle");
+
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(8+Math.random()*10)+"s";
+  p.style.opacity=Math.random();
+
+  document.getElementById("particles").appendChild(p);
+}
+
+/* THEME TOGGLE */
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+
+/* TYPING EFFECT */
+
+const words=[
+"Automation Experts",
+"Kubernetes Engineers",
+"Cloud Architects",
+"CI/CD Specialists",
+"Scalable Infrastructure"
+];
+
+let i=0;
+let j=0;
+let current="";
+let isDeleting=false;
+const typing=document.querySelector(".typing");
+
+function type(){
+
+  current=words[i];
+
+  if(isDeleting){
+    typing.textContent=current.substring(0,j--);
+  }else{
+    typing.textContent=current.substring(0,j++);
+  }
+
+  if(!isDeleting && j===current.length){
+    isDeleting=true;
+    setTimeout(type,1200);
+    return;
+  }
+
+  if(isDeleting && j===0){
+    isDeleting=false;
+    i=(i+1)%words.length;
+  }
+
+  setTimeout(type,isDeleting?50:100);
+}
+
+type();
+
+/* COUNTERS */
+
+const counters=document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+
+  const update=()=>{
+
+    const target=+counter.getAttribute("data-target");
+    const c=+counter.innerText;
+
+    const inc=target/100;
+
+    if(c<target){
+      counter.innerText=Math.ceil(c+inc);
+      setTimeout(update,25);
+    }else{
+      counter.innerText=target;
+    }
+  };
+
+  update();
+});
+
+/* CALCULATOR */
+
+function calculate(){
+
+  let servers=document.getElementById("servers").value || 0;
+  let apps=document.getElementById("apps").value || 0;
+
+  let total=(servers*120)+(apps*250);
+
+  document.getElementById("result").innerHTML=
+  "Estimated Cost: $"+total;
+}
+
+/* CHATBOT */
+
+function sendMessage(){
+
+  let input=document.getElementById("userInput");
+
+  if(input.value.trim()==="") return;
+
+  let body=document.getElementById("chatBody");
+
+  body.innerHTML += `
+  <div class="message">
+    🧑 ${input.value}
+  </div>`;
+
+  let reply="Our DevOps team will help automate and scale your infrastructure.";
+
+  if(input.value.toLowerCase().includes("kubernetes")){
+    reply="We provide production-grade Kubernetes deployments and management.";
+  }
+
+  if(input.value.toLowerCase().includes("aws")){
+    reply="We specialize in AWS cloud architecture and migrations.";
+  }
+
+  if(input.value.toLowerCase().includes("price")){
+    reply="Our pricing depends on infrastructure size and project scope.";
+  }
+
+  setTimeout(()=>{
+
+    body.innerHTML += `
+    <div class="message">
+      🤖 ${reply}
+    </div>`;
+
+    body.scrollTop=body.scrollHeight;
+
+  },500);
+
+  input.value="";
+}
+
+</script>
+
 </body>
 </html>
